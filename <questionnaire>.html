@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Étude de marché — Application anti-contrefaçon médicaments</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --green-mid: #2d9e63;
+    --red: #c0392b;
+    --yellow: #f5a623;
+    --dark: #0f1f17;
+    --dark-2: #1c3026;
+    --text: #1a2e22;
+    --text-muted: #5a7a66;
+    --border: #d4e8da;
+    --bg: #f7fdf9;
+    --white: #ffffff;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(26,122,74,0.10);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 32px 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(45,158,99,0.25);
+    border: 1px solid rgba(45,158,99,0.4);
+    color: #7ddba3;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .header-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #7ddba3;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 5vw, 38px);
+    line-height: 1.15;
+    color: white;
+    margin-bottom: 14px;
+  }
+  .header h1 em { font-style: italic; color: #7ddba3; }
+  .header p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+  .header-deco {
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,158,99,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--dark-2);
+    padding: 12px 32px;
+  }
+  .progress-bar-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--green-mid);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    white-space: nowrap;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* SECTION TITLES */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 20px;
+  }
+  .section-label:first-child { margin-top: 0; }
+  .section-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--dark);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s;
+  }
+  .q-card:focus-within { border-color: var(--green-mid); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .q-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-light);
+    padding: 3px 9px;
+    border-radius: 100px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .q-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* RADIO / CHECKBOX OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+    color: var(--text);
+    user-select: none;
+  }
+  .option:hover { border-color: var(--green-mid); background: var(--green-light); }
+  .option input[type="radio"],
+  .option input[type="checkbox"] { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+
+  /* GRID OPTIONS (2 cols) */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 480px) { .options-grid { grid-template-columns: 1fr; } }
+
+  /* SCALE */
+  .scale-wrap { padding: 4px 0; }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .scale-options {
+    display: flex;
+    gap: 8px;
+  }
+  .scale-btn {
+    flex: 1;
+    padding: 10px 4px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-align: center;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .scale-btn:hover { border-color: var(--green-mid); color: var(--green); background: var(--green-light); }
+  .scale-btn.selected { border-color: var(--green); background: var(--green); color: white; }
+
+  /* TEXTAREA */
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    background: white;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--green-mid); }
+  textarea::placeholder { color: #aac0b3; }
+
+  /* SELECT */
+  select {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: white;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a7a66' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: border-color 0.2s;
+  }
+  select:focus { border-color: var(--green-mid); }
+
+  /* SUBMIT */
+  .submit-area {
+    margin-top: 40px;
+    text-align: center;
+  }
+  .submit-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(26,122,74,0.3);
+  }
+  .submit-btn:hover { background: var(--green-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,122,74,0.35); }
+  .submit-note {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* THANK YOU */
+  .thankyou {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+  }
+  .thankyou-icon {
+    width: 72px; height: 72px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 32px;
+  }
+  .thankyou h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+  .thankyou p { font-size: 15px; color: var(--text-muted); max-width: 400px; margin: 0 auto; line-height: 1.6; }
+
+  /* REQUIRED STAR */
+  .req { color: var(--red); margin-left: 3px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-deco"></div>
+  <div class="header-inner">
+    <div class="header-badge">Étude de marché · 2026</div>
+    <h1>Médicaments & <em>santé numérique</em><br>au Cameroun</h1>
+    <p>Cette enquête vise à mieux comprendre vos habitudes d'achat de médicaments et votre opinion sur une application mobile permettant de détecter les médicaments contrefaits. Anonyme et confidentielle — 5 à 8 minutes.</p>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-inner">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 25 réponses</div>
+  </div>
+</div>
+
+<div class="main" id="formArea">
+
+  <!-- ===== SECTION A ===== -->
+  <div class="section-label">
+    <div class="section-num">A</div>
+    <div class="section-title">Profil du répondant</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q1</span>
+      <span class="q-text">Vous êtes ?<span class="req">*</span></span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="radio" name="q1" value="homme"> Un homme</label>
+      <label class="option"><input type="radio" name="q1" value="femme"> Une femme</label>
+      <label class="option"><input type="radio" name="q1" value="autre"> Autre / Préfère ne pas répondre</label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q2</span>
+      <span class="q-text">Votre tranche d'âge ?<span class="req">*</span></span>
+    </div>
+    <div class="options options-grid">
+      <label class="option"><input type="radio" name="q2" value="moins18"> Moins de 18 ans</label>
+      <label class="option"><input type="radio" name="q2" value="18-25"> 18 – 25 ans</label>
+      <label class="option"><input type="radio" name="q2" value="26-35"> 26 – 35 ans</label>
+      <label class="option"><input type="radio" name="q2" value="36-45"> 36 – 45 ans</label>
+      <label class="option"><input type="radio" name="q2" value="46-55"> 46 – 55 ans</label>
+      <label class="option"><input type="radio" name="q2" value="plus55"> Plus de 55 ans</label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q3</span>
+      <span class="q-text">Dans quelle ville habitez-vous principalement ?<span class="req">*</span></span>
+    </div>
+    <select name="q3">
+      <option value="">-- Sélectionnez --</option>
+      <option value="douala">Douala</option>
+      <option value="yaounde">Yaoundé</option>
+      <option value="bafoussam">Bafoussam</option>
+      <option value="bamenda">Bamenda</option>
+      <option value="garoua">Garoua</option>
+      <option value="autre">Autre ville</option>
+    </select>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q4</span>
+      <span class="q-text">Quel est votre niveau d'études le plus élevé ?</span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="radio" name="q4" value="primaire"> Primaire</label>
+      <label class="option"><input type="radio" name="q4" value="secondaire"> Secondaire (BEPC, BAC)</label>
+      <label class="option"><input type="radio" name="q4" value="superieur"> Supérieur (Licence, Master, Doctorat)</label>
+      <label class="option"><input type="radio" name="q4" value="formation_pro"> Formation professionnelle</label>
+      <label class="option"><input type="radio" name="q4" value="aucun"> Aucun diplôme</label>
+    </div>
+  </div>
+
+  <!-- ===== SECTION B ===== -->
+  <div class="section-label">
+    <div class="section-num">B</div>
+    <div class="section-title">Habitudes d'achat de médicaments</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q5</span>
+      <span class="q-text">Où achetez-vous le plus souvent vos médicaments ?<span class="req">*</span> <span class="q-note">Plusieurs réponses possibles</span></span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="checkbox" name="q5" value="pharmacie_agree"> Pharmacie agréée (avec ordonnance ou non)</label>
+      <label class="option"><input type="checkbox" name="q5" value="marche"> Marché (médicaments de rue)</label>
+      <label class="option"><input type="checkbox" name="q5" value="vendeur_ambulant"> Vendeur ambulant / colporteur</label>
+      <label class="option"><input type="checkbox" name="q5" value="hopital"> Hôpital / centre de santé</label>
+      <label class="option"><input type="checkbox" name="q5" value="en_ligne"> Commande en ligne / via WhatsApp</label>
+      <label class="option"><input type="checkbox" name="q5" value="autre_q5"> Autre : <input type="text" style="border:none;border-bottom:1px solid #ccc;outline:none;font-size:13px;margin-left:4px;width:150px;"></label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q6</span>
+      <span class="q-text">Pourquoi achetez-vous des médicaments en dehors des pharmacies agréées ?<span class="q-note">Si cela vous arrive — plusieurs réponses possibles</span></span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="checkbox" name="q6" value="prix"> Prix moins cher</label>
+      <label class="option"><input type="checkbox" name="q6" value="proximite"> Plus proche / accessible</label>
+      <label class="option"><input type="checkbox" name="q6" value="disponibilite"> Médicament introuvable en pharmacie</label>
+      <label class="option"><input type="checkbox" name="q6" value="sans_ordonnance"> Pas besoin d'ordonnance</label>
+      <label class="option"><input type="checkbox" name="q6" value="habitude"> Habitude / confiance au vendeur</label>
+      <label class="option"><input type="checkbox" name="q6" value="non_concerne"> Je n'achète qu'en pharmacie agréée</label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q7</span>
+      <span class="q-text">Combien de fois par mois achetez-vous des médicaments en moyenne ?</span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="radio" name="q7" value="rarement"> Rarement (moins d'une fois par mois)</label>
+      <label class="option"><input type="radio" name="q7" value="1fois"> Environ 1 fois par mois</label>
+      <label class="option"><input type="radio" name="q7" value="2-3fois"> 2 à 3 fois par mois</label>
+      <label class="option"><input type="radio" name="q7" value="4plus"> 4 fois ou plus par mois</label>
+    </div>
+  </div>
+
+  <!-- ===== SECTION C ===== -->
+  <div class="section-label">
+    <div class="section-num">C</div>
+    <div class="section-title">Connaissance de la contrefaçon</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q8</span>
+      <span class="q-text">Avez-vous déjà entendu parler des médicaments contrefaits (faux médicaments) ?<span class="req">*</span></span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="radio" name="q8" value="oui_bien"> Oui, je sais bien ce que c'est</label>
+      <label class="option"><input type="radio" name="q8" value="oui_vaguement"> Oui, j'en ai entendu parler vaguement</label>
+      <label class="option"><input type="radio" name="q8" value="non"> Non, c'est la première fois que j'en entends parler</label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q9</span>
+      <span class="q-text">Selon vous, quelle est l'ampleur du problème des médicaments contrefaits au Cameroun ?<span class="req">*</span></span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="radio" name="q9" value="tres_grave"> Très grave — c'est un problème majeur de santé publique</label>
+      <label class="option"><input type="radio" name="q9" value="grave"> Assez grave, mais gérable</label>
+      <label class="option"><input type="radio" name="q9" value="peu_grave"> Peu grave — c'est exagéré</label>
+      <label class="option"><input type="radio" name="q9" value="sais_pas"> Je ne sais pas</label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q10</span>
+      <span class="q-text">Savez-vous reconnaître un médicament contrefait ?<span class="req">*</span></span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="radio" name="q10" value="oui_facilement"> Oui, facilement</label>
+      <label class="option"><input type="radio" name="q10" value="oui_difficilement"> Oui, mais c'est difficile</label>
+      <label class="option"><input type="radio" name="q10" value="non_pas_vraiment"> Non, pas vraiment</label>
+      <label class="option"><input type="radio" name="q10" value="aucune_idee"> Aucune idée de comment faire</label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q11</span>
+      <span class="q-text">Quels signes vous alertent sur un médicament potentiellement suspect ?<span class="q-note">Plusieurs réponses possibles</span></span>
+    </div>
+    <div class="options options-grid">
+      <label class="option"><input type="checkbox" name="q11" value="emballage"> Emballage abîmé ou suspect</label>
+      <label class="option"><input type="checkbox" name="q11" value="prix_trop_bas"> Prix anormalement bas</label>
+      <label class="option"><input type="checkbox" name="q11" value="couleur_forme"> Couleur ou forme inhabituelle</label>
+      <label class="option"><input type="checkbox" name="q11" value="efficacite"> Médicament sans effet</label>
+      <label class="option"><input type="checkbox" name="q11" value="odeur"> Odeur ou goût bizarre</label>
+      <label class="option"><input type="checkbox" name="q11" value="pas_de_signe"> Je ne connais aucun signe</label>
+    </div>
+  </div>
+
+  <!-- ===== SECTION D ===== -->
+  <div class="section-label">
+    <div class="section-num">D</div>
+    <div class="section-title">Expériences vécues</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q12</span>
+      <span class="q-text">Avez-vous déjà pensé avoir pris un médicament contrefait ou de mauvaise qualité ?<span class="req">*</span></span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="radio" name="q12" value="oui_certain"> Oui, j'en suis certain(e)</label>
+      <label class="option"><input type="radio" name="q12" value="oui_suspecte"> Oui, je le suspecte</label>
+      <label class="option"><input type="radio" name="q12" value="non"> Non, jamais</label>
+      <label class="option"><input type="radio" name="q12" value="sais_pas"> Je ne sais pas</label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q13</span>
+      <span class="q-text">Si oui, quelles ont été les conséquences ?<span class="q-note">Plusieurs réponses possibles — passez si non concerné(e)</span></span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="checkbox" name="q13" value="aucun_effet"> Aucun effet du médicament</label>
+      <label class="option"><input type="checkbox" name="q13" value="effets_secondaires"> Effets secondaires inhabituels</label>
+      <label class="option"><input type="checkbox" name="q13" value="aggravation"> Aggravation de la maladie</label>
+      <label class="option"><input type="checkbox" name="q13" value="hospitalisation"> Hospitalisation</label>
+      <label class="option"><input type="checkbox" name="q13" value="deces_proche"> Décès d'un proche lié à ce problème</label>
+      <label class="option"><input type="checkbox" name="q13" value="non_concerne_q13"> Non concerné(e)</label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q14</span>
+      <span class="q-text">Avez-vous déjà signalé un médicament suspect aux autorités ou à un pharmacien ?</span>
+    </div>
+    <div class="options">
+      <label class="option"><input type="radio" name="q14" value="oui"> Oui</label>
+      <label class="option"><input type="radio" name="q14" value="non_ne_savais_pas"> Non, je ne savais pas que c'était possible</label>
+      <label class="option"><input type="radio" name="q14" value="non_complique"> Non, c'est trop compliqué</label>
+      <label class="option"><input type="radio" name="q14" value="non_inutile"> Non, je pensais que ça ne servirait à rien</label>
+    </div>
+  </div>
+
+  <!-- ===== SECTION E ===== -->
+  <div class="section-label">
+    <div class="section-num">E</div>
+    <div class="section-title">Adoption d'une application mobile</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- ===== SECTION G ===== -->
+  <div class="section-label">
+    <div class="section-num">G</div>
+    <div class="section-title">Questions ouvertes</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q24</span>
+      <span class="q-text">Selon vous, que faudrait-il faire en priorité pour lutter contre les médicaments contrefaits au Cameroun ?</span>
+    </div>
+    <textarea name="q24" placeholder="Votre réponse libre..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q25</span>
+      <span class="q-text">Avez-vous des suggestions ou des solutions pour lutter contre les médicaments contrefaits au Cameroun ?</span>
+    </div>
+    <textarea name="q25" placeholder="Suggestions, idées, remarques..."></textarea>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="submitForm()">Envoyer mes réponses ✓</button>
+    <p class="submit-note">Vos réponses sont anonymes et ne seront utilisées qu'à des fins de recherche.</p>
+  </div>
+
+</div>
+
+<!-- THANK YOU -->
+<div class="main thankyou" id="thankyou">
+  <div class="thankyou-icon">✅</div>
+  <h2>Merci pour votre participation !</h2>
+  <p>Vos réponses contribuent à la conception d'une solution concrète pour protéger la santé des Camerounais. Résultats partagés après l'étude.</p>
+</div>
+
+<script>
+  const totalQ = 25;
+
+  function updateProgress() {
+    const answered = document.querySelectorAll(
+      'input[type="radio"]:checked, input[type="checkbox"]:checked, select option:checked:not([value=""]), textarea:not(:placeholder-shown), .scale-btn.selected'
+    );
+    const names = new Set();
+    document.querySelectorAll('input[type="radio"]:checked').forEach(i => names.add(i.name));
+    document.querySelectorAll('input[type="checkbox"]:checked').forEach(i => names.add(i.name));
+    document.querySelectorAll('select').forEach(s => { if(s.value) names.add(s.name); });
+    document.querySelectorAll('textarea').forEach(t => { if(t.value.trim()) names.add(t.name); });
+    document.querySelectorAll('.scale-btn.selected').forEach(b => {
+      names.add(b.closest('[id]')?.id);
+    });
+    const count = Math.min(names.size, totalQ);
+    const pct = Math.round((count / totalQ) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = count + ' / ' + totalQ + ' réponses';
+  }
+
+  function selectScale(groupId, btn, val) {
+    document.querySelectorAll('#' + groupId + ' .scale-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const hid = groupId.replace('scale', 'q') + '_val';
+    const el = document.getElementById(hid);
+    if (el) el.value = val;
+    updateProgress();
+  }
+
+  document.addEventListener('change', updateProgress);
+  document.addEventListener('input', updateProgress);
+
+  function submitForm() {
+    document.getElementById('formArea').style.display = 'none';
+    document.getElementById('thankyou').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
